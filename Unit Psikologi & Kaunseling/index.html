@@ -186,6 +186,12 @@
             box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
         }
 
+        .btn-penerapan { background-color: #6D5DFB; color: #FFFFFF; }
+        .btn-penerapan:hover {
+            background-color: #5B4BE8;
+            box-shadow: 0 8px 24px rgba(109, 93, 251, 0.3);
+        }
+
         .btn-secondary-outline {
             display: inline-flex;
             align-items: center;
@@ -259,7 +265,7 @@
         }
 
         /* ==========================================================================
-           HEADER & TOP NAVIGATION BAR (DIKEMASKINI SUPAYA BEBAS KONFLIK COLOR)
+           HEADER & TOP NAVIGATION BAR
            ========================================================================== */
         .header-navbar {
             position: fixed;
@@ -349,7 +355,6 @@
             background-color: rgba(76, 29, 149, 0.06);
         }
 
-        /* HANYA 1 KELAS ACTIVE SAHAJA YANG DIAPLIKASIKAN KEPADA ITEM AKTIF */
         .nav-link.active {
             color: var(--purple-dark) !important;
             background-color: var(--lavender) !important;
@@ -523,7 +528,7 @@
         .prominda-buttons {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
             margin-top: 28px;
         }
 
@@ -555,7 +560,7 @@
         }
 
         /* ==========================================================================
-           BAHAGIAN: PUSAT RUJUKAN & DOKUMEN (SLAID UTAMA & BUKU 2 SEBARIS)
+           BAHAGIAN: PUSAT RUJUKAN & DOKUMEN
            ========================================================================== */
         .reference-section {
             padding: 40px 0;
@@ -968,7 +973,7 @@
         }
 
         /* ==========================================================================
-           RESPONSIVE BREAKPOINTS (PENIMBANGAN KHUSUS TAB MOBILE PURPLE KEMAS)
+           RESPONSIVE BREAKPOINTS
            ========================================================================== */
         @media (max-width: 900px) {
             .prominda-card {
@@ -1026,7 +1031,6 @@
                 gap: 2px;
             }
 
-            /* NAV LINK MOBILE MODEN: BEBAS DARI KONFLIK BEBERAPA WARNA PURPLE */
             .nav-link {
                 flex-direction: column;
                 gap: 2px;
@@ -1047,7 +1051,6 @@
                 stroke: var(--secondary);
             }
 
-            /* SATU-SATUNYA ITEM AKTIF DIBERIKAN STYLE PURPLE TERANG */
             .nav-link.active {
                 color: var(--purple-dark) !important;
                 font-weight: 700 !important;
@@ -1329,10 +1332,15 @@
                     <span class="tag-label">Pelajar Baharu</span>
                     <h2 class="section-title">Saringan PROMINDA</h2>
                     <p class="section-subtitle">
-                        Saringan Kesihatan Mental Pelajar PROMINDA khas untuk pelajar baharu UiTM Cawangan Sarawak bagi mengenal pasti Tahap Kesihatan Mental pelajar. Saringan ini bukan untuk diagnosis. Sila pilih kampus anda untuk menjawab soalan saringan.
+                        Saringan Kesihatan Mental Pelajar PROMINDA khas untuk pelajar baharu UiTM Cawangan Sarawak bagi mengenal pasti Tahap Kesihatan Mental pelajar. Saringan ini bukan untuk diagnosis. Sila pilih kategori atau kampus anda untuk menjawab soalan saringan.
                     </p>
                     
                     <div class="prominda-buttons">
+                        <a href="https://script.google.com/a/macros/uitm.edu.my/s/AKfycbxTLeBZIGEpcuKO1YZKYHTpF99XuVBxZVX0h1Y6HDWrve0uwzxjfpQ0NkmoI5dsorQ/exec" target="_blank" rel="noopener" class="btn-primary btn-penerapan">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>Pelajar Ijazah Sarjana Muda Lepasan Diploma &amp; Penerapan UiTM (Okt 2026 – Feb 2027)</span>
+                        </a>
+
                         <a href="https://script.google.com/a/macros/uitm.edu.my/s/AKfycbxdY9Hna92Q3MoQHbQae-nNriYBSgegfygrdT8rNmmZd3MVYOviEQq0pRmUhXwHr8Y/exec" target="_blank" rel="noopener" class="btn-primary btn-samarahan">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                             <span>Saringan PROMINDA Kampus Samarahan</span>
@@ -1644,7 +1652,7 @@
                 });
             }
 
-            // Logik Navigasi Skrol Halus & Penyesuaian Aktif Link (PEMBAIKAN KONFLIK TAB PURPLE)
+            // Logik Navigasi Skrol Halus & Penyesuaian Aktif Link
             const navLinks = document.querySelectorAll('.nav-link');
             const sections = document.querySelectorAll('section[id]');
             let isManualScrolling = false;
@@ -1659,7 +1667,6 @@
                         e.preventDefault();
                         isManualScrolling = true;
 
-                        // Tentukan hanya 1 item yang mendapat kelas active pada klik
                         navLinks.forEach(link => link.classList.remove('active'));
                         this.classList.add('active');
 

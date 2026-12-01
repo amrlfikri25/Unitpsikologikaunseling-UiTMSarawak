@@ -375,6 +375,65 @@
         }
 
         /* ==========================================================================
+           POP-UP KATA-KATA POSITIF KEHIDUPAN
+           ========================================================================== */
+        .positive-quote-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3700;
+            background-color: rgba(17, 17, 22, 0.58);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .positive-quote-modal.active {
+            display: flex;
+        }
+
+        .positive-quote-card {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F7F4FF 100%);
+            color: var(--primary);
+            border-radius: var(--radius-xl);
+            max-width: 420px;
+            width: 100%;
+            padding: 32px 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(109, 93, 251, 0.2);
+            text-align: center;
+            position: relative;
+            animation: quotePopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes quotePopIn {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .positive-quote-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: var(--lavender);
+            color: var(--purple-dark);
+            margin: 0 auto 12px;
+        }
+
+        .positive-quote-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.55;
+            margin: 10px 0 22px;
+        }
+
+        /* ==========================================================================
            INSTALL BOTTOM BAR (iOS & ANDROID)
            ========================================================================== */
         .pwa-bottom-banner {
@@ -594,6 +653,455 @@
 
         .prominda-card:hover .prominda-img {
             transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+           BAHAGIAN: TIPS KESIHATAN MENTAL, BREATHING & GROUNDING 5-4-3-2-1
+           ========================================================================== */
+        .wellness-section {
+            padding: 40px 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 28px;
+            margin-bottom: 32px;
+        }
+
+        .tip-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-l);
+            padding: 26px 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-subtle);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tip-icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background-color: var(--lavender);
+            color: var(--purple-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            animation: softFloat 3.6s ease-in-out infinite;
+        }
+
+        .tip-card:nth-child(2) .tip-icon-badge {
+            animation-delay: 0.9s;
+        }
+
+        .tip-card:nth-child(3) .tip-icon-badge {
+            animation-delay: 1.8s;
+        }
+
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .tip-card h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .tip-card p {
+            font-size: 0.88rem;
+            color: var(--secondary);
+            line-height: 1.55;
+        }
+
+        .calm-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        /* Breathing Studio: Pink Pastel & Merah Lembut dengan Bentuk Unik Setiap Teknik */
+        .breathing-studio-card {
+            background: linear-gradient(155deg, #FFF7F8 0%, #FFE8EE 100%);
+            border-radius: var(--radius-xl);
+            padding: 32px 28px;
+            border: 1px solid rgba(244, 114, 142, 0.28);
+            box-shadow: 0 8px 24px rgba(244, 114, 142, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .breath-visual-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 230px;
+            padding: 18px;
+            border-radius: var(--radius-l);
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.88) 0%, rgba(255, 214, 224, 0.55) 100%);
+            border: 1px solid rgba(235, 110, 138, 0.22);
+            overflow: hidden;
+        }
+
+        .breath-ripple-wave {
+            position: absolute;
+            width: 152px;
+            height: 152px;
+            border: 2px solid rgba(235, 110, 138, 0.35);
+            background-color: rgba(255, 182, 199, 0.16);
+            opacity: 0.7;
+            transform: scale(1);
+            transition: transform 0.9s ease, opacity 0.9s ease, border-radius 0.5s ease;
+            pointer-events: none;
+        }
+
+        .breath-aura-ring {
+            position: absolute;
+            width: 168px;
+            height: 168px;
+            border: 2px dashed rgba(219, 86, 117, 0.42);
+            transition: border-radius 0.5s ease;
+            pointer-events: none;
+        }
+
+        .breath-orb {
+            width: 132px;
+            height: 132px;
+            background: linear-gradient(145deg, #FF9EB5 0%, #F26B8A 100%);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 28px rgba(242, 107, 138, 0.34);
+            transform: scale(1);
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.85s ease, background 0.6s ease, border-radius 0.5s ease;
+            z-index: 2;
+        }
+
+        /* Bentuk 1: Box Breathing -> Kotak */
+        .breath-visual-stage[data-shape="box"] .breath-orb,
+        .breath-visual-stage[data-shape="box"] .breath-ripple-wave,
+        .breath-visual-stage[data-shape="box"] .breath-aura-ring {
+            border-radius: 26px;
+        }
+
+        .breath-visual-stage[data-shape="box"] .breath-aura-ring {
+            animation: boxPulseFrame 4s ease-in-out infinite;
+        }
+
+        @keyframes boxPulseFrame {
+            0%, 100% { transform: scale(1); opacity: 0.55; }
+            50% { transform: scale(1.12); opacity: 0.95; }
+        }
+
+        .breath-visual-stage[data-shape="box"] .breath-ripple-wave.active-wave {
+            animation: boxCornerWave 3.2s ease-in-out infinite;
+        }
+
+        @keyframes boxCornerWave {
+            0%, 100% { transform: scale(0.96); opacity: 0.6; }
+            50% { transform: scale(1.26); opacity: 0.16; }
+        }
+
+        /* Bentuk 2: 4-7-8 Tenang -> Bulatan */
+        .breath-visual-stage[data-shape="relax"] .breath-orb,
+        .breath-visual-stage[data-shape="relax"] .breath-ripple-wave,
+        .breath-visual-stage[data-shape="relax"] .breath-aura-ring {
+            border-radius: 50%;
+        }
+
+        .breath-visual-stage[data-shape="relax"] .breath-aura-ring {
+            animation: circleOrbit 22s linear infinite;
+        }
+
+        @keyframes circleOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .breath-visual-stage[data-shape="relax"] .breath-ripple-wave.active-wave {
+            animation: circleSoftRipple 3.6s ease-in-out infinite;
+        }
+
+        @keyframes circleSoftRipple {
+            0%, 100% { transform: scale(0.95); opacity: 0.65; }
+            50% { transform: scale(1.36); opacity: 0.18; }
+        }
+
+        /* Bentuk 3: Sigh (3-2-6) -> Titisan / Bujur Lembut */
+        .breath-visual-stage[data-shape="sigh"] .breath-orb,
+        .breath-visual-stage[data-shape="sigh"] .breath-ripple-wave,
+        .breath-visual-stage[data-shape="sigh"] .breath-aura-ring {
+            border-radius: 44% 56% 48% 52% / 54% 44% 56% 46%;
+        }
+
+        .breath-visual-stage[data-shape="sigh"] .breath-aura-ring {
+            animation: sighMorphRing 6s ease-in-out infinite;
+        }
+
+        @keyframes sighMorphRing {
+            0%, 100% { border-radius: 44% 56% 48% 52% / 54% 44% 56% 46%; transform: scale(1); }
+            50% { border-radius: 54% 46% 52% 48% / 44% 56% 46% 54%; transform: scale(1.08); }
+        }
+
+        .breath-visual-stage[data-shape="sigh"] .breath-ripple-wave.active-wave {
+            animation: sighSoftWave 3.2s ease-in-out infinite;
+        }
+
+        @keyframes sighSoftWave {
+            0%, 100% { transform: scale(0.95); opacity: 0.65; }
+            50% { transform: scale(1.32); opacity: 0.18; }
+        }
+
+        .breath-orb.inhale {
+            transform: scale(1.24);
+            background: linear-gradient(145deg, #FFB3C6 0%, #E85D7E 100%);
+            box-shadow: 0 18px 38px rgba(232, 93, 126, 0.45);
+        }
+
+        .breath-orb.hold {
+            transform: scale(1.24);
+            background: linear-gradient(145deg, #FF8FA8 0%, #D95272 100%);
+            box-shadow: 0 18px 42px rgba(217, 82, 114, 0.48);
+        }
+
+        .breath-orb.exhale {
+            transform: scale(0.92);
+            background: linear-gradient(145deg, #FFC2D1 0%, #F47A96 100%);
+            box-shadow: 0 8px 20px rgba(244, 122, 150, 0.25);
+        }
+
+        .breath-phase-label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .breath-timer-num {
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-top: 2px;
+        }
+
+        .breath-technique-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .breath-pill-btn {
+            padding: 8px 13px;
+            border-radius: 980px;
+            border: 1px solid rgba(232, 93, 126, 0.32);
+            background-color: #FFFFFF;
+            color: #9D344E;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .breath-pill-btn.active {
+            background-color: #E55B7B;
+            color: #FFFFFF;
+            border-color: #E55B7B;
+        }
+
+        .breath-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-breath-start {
+            background-color: #E55B7B;
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(229, 91, 123, 0.3);
+        }
+
+        .btn-breath-start:hover {
+            background-color: #CF4666;
+            box-shadow: 0 8px 22px rgba(207, 70, 102, 0.38);
+        }
+
+        .btn-breath-reset {
+            border-color: #E55B7B;
+            color: #B83A58;
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .btn-breath-reset:hover {
+            background-color: #E55B7B;
+            color: #FFFFFF;
+        }
+
+        /* Grounding 5-4-3-2-1 Studio: Grafik & Animasi Deria */
+        .grounding-studio-card {
+            background: linear-gradient(155deg, #FFFFFF 0%, #F4F2FF 100%);
+            border-radius: var(--radius-xl);
+            padding: 32px 28px;
+            border: 1px solid rgba(109, 93, 251, 0.18);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .grounding-meter-wrap {
+            margin-top: 10px;
+        }
+
+        .grounding-meter-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 980px;
+            background-color: var(--lavender);
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .grounding-meter-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 980px;
+            background: linear-gradient(90deg, #8B5CF6, #4C1D95);
+            transition: width 0.3s ease;
+        }
+
+        .grounding-step-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .grounding-step-chip {
+            padding: 6px 12px;
+            border-radius: 980px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .grounding-step-chip.active {
+            background-color: var(--purple-dark);
+            color: #FFFFFF;
+            border-color: var(--purple-dark);
+            transform: translateY(-1px);
+        }
+
+        .grounding-step-chip.done {
+            background-color: var(--lavender);
+            color: var(--purple-dark);
+            border-color: rgba(76, 29, 149, 0.25);
+        }
+
+        .grounding-panel {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-l);
+            padding: 18px;
+            animation: panelFadeIn 0.3s ease;
+        }
+
+        @keyframes panelFadeIn {
+            from { opacity: 0.4; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grounding-header-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .grounding-sense-graphic {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background-color: var(--lavender);
+            color: var(--purple-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            animation: sensePop 2.4s ease-in-out infinite;
+        }
+
+        @keyframes sensePop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        .grounding-prompt-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .grounding-prompt-sub {
+            font-size: 0.82rem;
+            color: var(--secondary);
+            margin-top: 2px;
+        }
+
+        .grounding-checks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .grounding-check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background-color: var(--background);
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 0.84rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .grounding-check-item.checked {
+            background-color: var(--lavender);
+            border-color: rgba(76, 29, 149, 0.22);
+            font-weight: 600;
+        }
+
+        .grounding-check-item input[type="checkbox"] {
+            accent-color: var(--purple-dark);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
         }
 
         /* ==========================================================================
@@ -1031,9 +1539,10 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .reveal {
+            .reveal, .tip-icon-badge, .breath-aura-ring, .breath-orb, .breath-ripple-wave, .grounding-sense-graphic, .positive-quote-card {
                 opacity: 1;
                 transform: none;
+                animation: none;
             }
         }
 
@@ -1048,6 +1557,18 @@
             }
 
             .prominda-img-wrapper { max-height: 220px; }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calm-tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .breathing-studio-card, .grounding-studio-card {
+                padding: 26px 20px;
+            }
 
             .booking-card {
                 grid-template-columns: 1fr;
@@ -1288,6 +1809,20 @@
 </head>
 <body>
 
+    <!-- POP-UP KATA-KATA POSITIF KEHIDUPAN (RAWAK SETIAP KALI DIBUKA) -->
+    <div class="positive-quote-modal" id="positiveQuoteModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Daily Positive Affirmation">
+        <div class="positive-quote-card">
+            <div class="positive-quote-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <span class="tag-label" style="margin-bottom: 4px;">A Gentle Reminder</span>
+            <p class="positive-quote-text" id="positiveQuoteText"></p>
+            <button type="button" class="btn-primary btn-samarahan" id="closePositiveQuoteBtn" style="width: 100%; min-height: 44px; font-size: 0.9rem;">
+                Continue
+            </button>
+        </div>
+    </div>
+
     <!-- HEADER NAVIGATION BAR DI ATAS -->
     <header class="header-navbar" aria-label="Navigasi Utama">
         <div class="header-top">
@@ -1311,6 +1846,12 @@
                         <a href="#prominda" class="nav-link">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                             <span>PROMINDA</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#kesihatan-mental" class="nav-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            <span>Minda</span>
                         </a>
                     </li>
                     <li>
@@ -1435,6 +1976,131 @@
 
                 <div class="prominda-img-wrapper">
                     <img src="Media/PROMINDA.png" alt="Poster Saringan PROMINDA UiTM Cawangan Sarawak" class="prominda-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAHAGIAN TIPS PENJAGAAN KESIHATAN MENTAL, BREATHING & GROUNDING 5-4-3-2-1 -->
+    <section id="kesihatan-mental" class="wellness-section">
+        <div class="container">
+            <div class="reveal">
+                <span class="tag-label">Kesejahteraan Diri</span>
+                <h2 class="section-title">Tips Penjagaan Kesihatan Mental</h2>
+                <p class="section-subtitle">Langkah mudah setiap hari supaya emosi lebih stabil, fokus belajar terjaga, dan fikiran lebih tenang.</p>
+            </div>
+
+            <div class="tips-grid reveal">
+                <div class="tip-card">
+                    <div class="tip-icon-badge" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </div>
+                    <h3>Tidur Cukup & Teratur</h3>
+                    <p>Tidur dan bangun pada masa yang sama. Jauhkan telefon 30 minit sebelum tidur supaya badan dan minda dapat berehat dengan baik.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon-badge" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Kongsi Rasa Tertekan</h3>
+                    <p>Jangan pendam seorang diri. Bercerita dengan rakan dipercayai, keluarga, atau kaunselor bila rasa terbeban.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon-badge" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3>Rehat Sebentar & Bergerak</h3>
+                    <p>Beri masa rehat 5–10 minit semasa belajar. Regangkan badan, berjalan sekejap, dan minum air kosong.</p>
+                </div>
+            </div>
+
+            <!-- Grid Bersebelahan: Breathing Techniques & Grounding 5-4-3-2-1 -->
+            <div class="calm-tools-grid reveal">
+                <!-- Kiri: Studio Teknik Pernafasan (Pink Pastel & Merah Lembut) -->
+                <div class="breathing-studio-card" id="breathingStudio">
+                    <div>
+                        <span class="tag-label" style="margin-bottom: 6px; color: #D95272;">Latihan Pernafasan</span>
+                        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; color: #3B121D;">Breathing Techniques</h3>
+                        <p id="breathTechniqueDesc" style="font-size: 0.88rem; color: #6E3B49;">
+                            Tarik nafas 4 saat, tahan 4 saat, hembus 4 saat, kosongkan 4 saat untuk tenangkan diri.
+                        </p>
+
+                        <div class="breath-technique-pills" role="tablist" aria-label="Pilih Teknik Pernafasan">
+                            <button type="button" class="breath-pill-btn active" data-tech="box">Box (4-4-4-4)</button>
+                            <button type="button" class="breath-pill-btn" data-tech="relax">4-7-8 Tenang</button>
+                            <button type="button" class="breath-pill-btn" data-tech="sigh">Sigh (3-2-6)</button>
+                        </div>
+                    </div>
+
+                    <div class="breath-visual-stage" id="breathVisualStage" data-shape="box">
+                        <div class="breath-ripple-wave" id="breathRippleWave"></div>
+                        <div class="breath-aura-ring" id="breathAuraRing"></div>
+                        <div class="breath-orb" id="breathOrb">
+                            <span class="breath-phase-label" id="breathPhaseLabel">Sedia</span>
+                            <span class="breath-timer-num" id="breathTimerNum">4s</span>
+                        </div>
+                        <p id="breathCycleInfo" style="margin-top: 20px; font-size: 0.78rem; font-weight: 600; color: #B83A58; z-index: 2;">Pusingan: 0</p>
+                    </div>
+
+                    <div class="breath-controls-row">
+                        <button type="button" class="btn-primary btn-breath-start" id="toggleBreathBtn" style="min-height: 42px; padding: 8px 20px; font-size: 0.86rem;">
+                            Mula Bernafas
+                        </button>
+                        <button type="button" class="btn-secondary-outline btn-breath-reset" id="resetBreathBtn" style="min-height: 42px; padding: 8px 16px; font-size: 0.84rem;">
+                            Set Semula
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanan: Latihan Grounding 5-4-3-2-1 Interaktif -->
+                <div class="grounding-studio-card" id="groundingStudio">
+                    <div>
+                        <span class="tag-label" style="margin-bottom: 6px;">Tenangkan Fikiran</span>
+                        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 4px;">Grounding 5-4-3-2-1</h3>
+                        <p style="font-size: 0.86rem; color: var(--secondary);">
+                            Fokus pada 5 deria di sekeliling anda supaya rasa cemas cepat reda.
+                        </p>
+
+                        <div class="grounding-meter-wrap">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 600; color: var(--purple-dark);">
+                                <span id="groundingProgressText">0 / 15 selesai</span>
+                                <span id="groundingPercentText">0%</span>
+                            </div>
+                            <div class="grounding-meter-track">
+                                <div class="grounding-meter-fill" id="groundingMeterFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="grounding-step-tabs" role="tablist" aria-label="Langkah Grounding 5-4-3-2-1">
+                            <button type="button" class="grounding-step-chip active" data-gstep="0">5 Lihat</button>
+                            <button type="button" class="grounding-step-chip" data-gstep="1">4 Sentuh</button>
+                            <button type="button" class="grounding-step-chip" data-gstep="2">3 Dengar</button>
+                            <button type="button" class="grounding-step-chip" data-gstep="3">2 Bau</button>
+                            <button type="button" class="grounding-step-chip" data-gstep="4">1 Rasa</button>
+                        </div>
+                    </div>
+
+                    <div class="grounding-panel" id="groundingPanel">
+                        <div class="grounding-header-row">
+                            <div class="grounding-sense-graphic" id="groundingSenseGraphic" aria-hidden="true"></div>
+                            <div>
+                                <p class="grounding-prompt-title" id="groundingPromptTitle">5 Benda Yang Anda Lihat</p>
+                                <p class="grounding-prompt-sub" id="groundingPromptSub">Lihat sekeliling dan tandakan 5 benda.</p>
+                            </div>
+                        </div>
+                        <div class="grounding-checks-list" id="groundingChecksList"></div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn-primary btn-samarahan" id="nextGroundingStepBtn" style="min-height: 40px; padding: 8px 18px; font-size: 0.84rem;">
+                            Langkah Seterusnya
+                        </button>
+                        <button type="button" class="btn-secondary-outline" id="resetGroundingBtn" style="min-height: 40px; padding: 8px 14px; font-size: 0.82rem;">
+                            Reset
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1703,7 +2369,7 @@
         </div>
     </footer>
 
-    <!-- INTERACTION LOGIC (VANILLA JS + PWA) -->
+    <!-- INTERACTION LOGIC (VANILLA JS + PWA + BREATHING + GROUNDING 5-4-3-2-1 + POSITIVE QUOTES) -->
     <script>
         const APP_ICON_URL = 'Media/IKONAPP.png';
 
@@ -1762,6 +2428,53 @@
 
         document.addEventListener('DOMContentLoaded', () => {
 
+            // 15 Kata-Kata Positif Kehidupan (Bahasa Inggeris, Natural & Beremosi)
+            const positiveQuotes = [
+                'You don’t have to have it all figured out today—breathing through this moment is already enough.',
+                'Heavy days don’t erase how far you’ve come; you are still growing even when it feels quiet.',
+                'It’s okay to set the weight down for a little while and let your heart catch its breath.',
+                'Be gentle with yourself today—you are learning how to carry things you never asked to hold.',
+                'Even the smallest step forward counts when your mind feels tired.',
+                'You are allowed to outgrow old fears and choose peace, one gentle day at a time.',
+                'A rough chapter doesn’t mean your story is broken; sometimes it’s just where you learn your own strength.',
+                'Resting isn’t giving up—it’s how you honor the energy you still need tomorrow.',
+                'Your feelings are real, valid, and worthy of care, even on days you can’t quite explain them.',
+                'You’ve survived every hard day that came before this one, and that quiet resilience is still inside you.',
+                'Take it slow—you aren’t behind in life, you’re moving at the pace your soul needs.',
+                'Letting go of what you can’t control is one of the kindest gifts you can give your mind.',
+                'Softness is not weakness; caring deeply in a loud world takes real courage.',
+                'Morning always finds a way back, even after the longest, heaviest night.',
+                'You don’t have to be strong every second—reaching out for support is a brave kind of strength.'
+            ];
+
+            const quoteModal = document.getElementById('positiveQuoteModal');
+            const quoteTextEl = document.getElementById('positiveQuoteText');
+            const closeQuoteBtn = document.getElementById('closePositiveQuoteBtn');
+
+            if (quoteModal && quoteTextEl) {
+                const randomIndex = Math.floor(Math.random() * positiveQuotes.length);
+                quoteTextEl.textContent = `“${positiveQuotes[randomIndex]}”`;
+                quoteModal.classList.add('active');
+                quoteModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            if (closeQuoteBtn && quoteModal) {
+                closeQuoteBtn.addEventListener('click', () => {
+                    quoteModal.classList.remove('active');
+                    quoteModal.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = 'auto';
+                });
+
+                quoteModal.addEventListener('click', (e) => {
+                    if (e.target === quoteModal) {
+                        quoteModal.classList.remove('active');
+                        quoteModal.setAttribute('aria-hidden', 'true');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+
             const INSTALLED_STORAGE_KEY = 'upk_pwa_installed_flag_v5';
 
             const pwaBottomBanner = document.getElementById('pwaBottomBanner');
@@ -1780,12 +2493,6 @@
             function markAsInstalled() {
                 try {
                     localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
-                } catch (_) {}
-            }
-
-            function clearInstalledMark() {
-                try {
-                    localStorage.removeItem(INSTALLED_STORAGE_KEY);
                 } catch (_) {}
             }
 
@@ -1816,10 +2523,6 @@
             showBannerIfAllowed();
 
             window.addEventListener('pageshow', () => {
-                // Jika aplikasi dinyahpasang (bukan standalone lagi dan tiada sesi aplikasi berjalan), semak semula keadaan
-                if (!isRunningStandalone()) {
-                    clearInstalledMark();
-                }
                 isDismissed = false;
                 showBannerIfAllowed();
             });
@@ -1827,7 +2530,6 @@
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredPrompt = e;
-                clearInstalledMark();
                 showBannerIfAllowed();
             });
 
@@ -1858,6 +2560,288 @@
                     hideBanner();
                 });
             }
+
+            // Logik Breathing Techniques (Bentuk Animasi Berbeza Mengikut Teknik)
+            const breathTechniques = {
+                box: {
+                    shape: 'box',
+                    desc: 'Tarik nafas 4 saat, tahan 4 saat, hembus 4 saat, kosongkan 4 saat dalam bentuk kotak.',
+                    steps: [
+                        { label: 'Tarik Nafas', seconds: 4, mode: 'inhale' },
+                        { label: 'Tahan', seconds: 4, mode: 'hold' },
+                        { label: 'Hembus', seconds: 4, mode: 'exhale' },
+                        { label: 'Kosongkan', seconds: 4, mode: 'exhale' }
+                    ]
+                },
+                relax: {
+                    shape: 'relax',
+                    desc: 'Tarik nafas 4 saat, tahan 7 saat, hembus perlahan 8 saat dalam bulatan tenang.',
+                    steps: [
+                        { label: 'Tarik Nafas', seconds: 4, mode: 'inhale' },
+                        { label: 'Tahan', seconds: 7, mode: 'hold' },
+                        { label: 'Hembus Perlahan', seconds: 8, mode: 'exhale' }
+                    ]
+                },
+                sigh: {
+                    shape: 'sigh',
+                    desc: 'Tarik nafas 3 saat, tahan 2 saat, hembus panjang 6 saat dalam bentuk titisan lembut.',
+                    steps: [
+                        { label: 'Tarik Nafas', seconds: 3, mode: 'inhale' },
+                        { label: 'Tahan', seconds: 2, mode: 'hold' },
+                        { label: 'Hembus Panjang', seconds: 6, mode: 'exhale' }
+                    ]
+                }
+            };
+
+            let currentTechKey = 'box';
+            let stepIndex = 0;
+            let remainingSec = breathTechniques.box.steps[0].seconds;
+            let completedCycles = 0;
+            let breathInterval = null;
+            let isBreathing = false;
+
+            const breathVisualStage = document.getElementById('breathVisualStage');
+            const breathOrb = document.getElementById('breathOrb');
+            const breathRippleWave = document.getElementById('breathRippleWave');
+            const breathPhaseLabel = document.getElementById('breathPhaseLabel');
+            const breathTimerNum = document.getElementById('breathTimerNum');
+            const breathCycleInfo = document.getElementById('breathCycleInfo');
+            const breathTechniqueDesc = document.getElementById('breathTechniqueDesc');
+            const toggleBreathBtn = document.getElementById('toggleBreathBtn');
+            const resetBreathBtn = document.getElementById('resetBreathBtn');
+            const breathPills = document.querySelectorAll('.breath-pill-btn');
+
+            function applyTechniqueShape() {
+                if (breathVisualStage) {
+                    breathVisualStage.setAttribute('data-shape', breathTechniques[currentTechKey].shape);
+                }
+            }
+
+            function renderBreathStep() {
+                applyTechniqueShape();
+                const step = breathTechniques[currentTechKey].steps[stepIndex];
+                if (breathPhaseLabel) breathPhaseLabel.textContent = step.label;
+                if (breathTimerNum) breathTimerNum.textContent = `${remainingSec}s`;
+                if (breathCycleInfo) breathCycleInfo.textContent = `Pusingan: ${completedCycles}`;
+                if (breathOrb) {
+                    breathOrb.classList.remove('inhale', 'hold', 'exhale');
+                    if (isBreathing) {
+                        breathOrb.classList.add(step.mode);
+                    }
+                }
+                if (breathRippleWave) {
+                    breathRippleWave.classList.toggle('active-wave', isBreathing);
+                }
+            }
+
+            function stopBreathing() {
+                clearInterval(breathInterval);
+                breathInterval = null;
+                isBreathing = false;
+                if (toggleBreathBtn) toggleBreathBtn.textContent = 'Mula Bernafas';
+                renderBreathStep();
+            }
+
+            function startBreathing() {
+                if (isBreathing) return;
+                isBreathing = true;
+                if (toggleBreathBtn) toggleBreathBtn.textContent = 'Jeda';
+                renderBreathStep();
+
+                breathInterval = setInterval(() => {
+                    remainingSec -= 1;
+                    if (remainingSec <= 0) {
+                        const steps = breathTechniques[currentTechKey].steps;
+                        stepIndex += 1;
+                        if (stepIndex >= steps.length) {
+                            stepIndex = 0;
+                            completedCycles += 1;
+                        }
+                        remainingSec = steps[stepIndex].seconds;
+                    }
+                    renderBreathStep();
+                }, 1000);
+            }
+
+            function resetBreathing() {
+                stopBreathing();
+                stepIndex = 0;
+                completedCycles = 0;
+                remainingSec = breathTechniques[currentTechKey].steps[0].seconds;
+                applyTechniqueShape();
+                if (breathPhaseLabel) breathPhaseLabel.textContent = 'Sedia';
+                if (breathTimerNum) breathTimerNum.textContent = `${remainingSec}s`;
+                if (breathCycleInfo) breathCycleInfo.textContent = 'Pusingan: 0';
+            }
+
+            breathPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    breathPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentTechKey = pill.getAttribute('data-tech') || 'box';
+                    if (breathTechniqueDesc) {
+                        breathTechniqueDesc.textContent = breathTechniques[currentTechKey].desc;
+                    }
+                    resetBreathing();
+                });
+            });
+
+            if (toggleBreathBtn) {
+                toggleBreathBtn.addEventListener('click', () => {
+                    if (isBreathing) {
+                        stopBreathing();
+                    } else {
+                        startBreathing();
+                    }
+                });
+            }
+
+            if (resetBreathBtn) {
+                resetBreathBtn.addEventListener('click', resetBreathing);
+            }
+
+            // Logik Latihan Grounding 5-4-3-2-1 Interaktif (Ringkas & Bergrafik)
+            const senseIcons = {
+                eye: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+                hand: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>',
+                ear: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>',
+                wind: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>',
+                heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>'
+            };
+
+            const groundingStepsData = [
+                {
+                    count: 5,
+                    icon: senseIcons.eye,
+                    title: '5 Benda Yang Anda Lihat',
+                    sub: 'Lihat sekeliling dan tandakan 5 benda.',
+                    prompts: ['Benda 1', 'Benda 2', 'Benda 3', 'Benda 4', 'Benda 5']
+                },
+                {
+                    count: 4,
+                    icon: senseIcons.hand,
+                    title: '4 Benda Yang Boleh Disentuh',
+                    sub: 'Sentuh meja, baju, atau lantai dan tandakan 4.',
+                    prompts: ['Sentuh 1', 'Sentuh 2', 'Sentuh 3', 'Sentuh 4']
+                },
+                {
+                    count: 3,
+                    icon: senseIcons.ear,
+                    title: '3 Bunyi Yang Anda Dengar',
+                    sub: 'Dengar bunyi di sekitar dan tandakan 3.',
+                    prompts: ['Bunyi 1', 'Bunyi 2', 'Bunyi 3']
+                },
+                {
+                    count: 2,
+                    icon: senseIcons.wind,
+                    title: '2 Bau Yang Dapat Dihidu',
+                    sub: 'Hidu perlahan udara sekitar dan tandakan 2.',
+                    prompts: ['Bau 1', 'Bau 2']
+                },
+                {
+                    count: 1,
+                    icon: senseIcons.heart,
+                    title: '1 Rasa Tenang Untuk Diri',
+                    sub: 'Ambil satu teguk air atau niat tenang.',
+                    prompts: ['1 rasa tenang']
+                }
+            ];
+
+            let activeGStep = 0;
+            const checkedState = groundingStepsData.map(step => Array(step.count).fill(false));
+
+            const gChips = document.querySelectorAll('.grounding-step-chip');
+            const gSenseGraphic = document.getElementById('groundingSenseGraphic');
+            const gTitle = document.getElementById('groundingPromptTitle');
+            const gSub = document.getElementById('groundingPromptSub');
+            const gChecksList = document.getElementById('groundingChecksList');
+            const gProgressText = document.getElementById('groundingProgressText');
+            const gPercentText = document.getElementById('groundingPercentText');
+            const gMeterFill = document.getElementById('groundingMeterFill');
+            const nextGroundingStepBtn = document.getElementById('nextGroundingStepBtn');
+            const resetGroundingBtn = document.getElementById('resetGroundingBtn');
+
+            function getTotalChecked() {
+                return checkedState.reduce((sum, arr) => sum + arr.filter(Boolean).length, 0);
+            }
+
+            function renderGroundingUI() {
+                const step = groundingStepsData[activeGStep];
+                if (gSenseGraphic) gSenseGraphic.innerHTML = step.icon;
+                if (gTitle) gTitle.textContent = step.title;
+                if (gSub) gSub.textContent = step.sub;
+
+                gChips.forEach((chip, idx) => {
+                    chip.classList.toggle('active', idx === activeGStep);
+                    const allDone = checkedState[idx].every(Boolean);
+                    chip.classList.toggle('done', allDone && idx !== activeGStep);
+                });
+
+                if (gChecksList) {
+                    gChecksList.innerHTML = '';
+                    step.prompts.forEach((text, itemIdx) => {
+                        const isChecked = checkedState[activeGStep][itemIdx];
+                        const labelEl = document.createElement('label');
+                        labelEl.className = `grounding-check-item${isChecked ? ' checked' : ''}`;
+
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.checked = isChecked;
+                        checkbox.addEventListener('change', () => {
+                            checkedState[activeGStep][itemIdx] = checkbox.checked;
+                            renderGroundingUI();
+                        });
+
+                        const spanText = document.createElement('span');
+                        spanText.textContent = text;
+
+                        labelEl.appendChild(checkbox);
+                        labelEl.appendChild(spanText);
+                        gChecksList.appendChild(labelEl);
+                    });
+                }
+
+                const totalChecked = getTotalChecked();
+                const pct = Math.round((totalChecked / 15) * 100);
+                if (gMeterFill) gMeterFill.style.width = `${pct}%`;
+                if (gPercentText) gPercentText.textContent = `${pct}%`;
+                if (gProgressText) {
+                    gProgressText.textContent = totalChecked === 15
+                        ? 'Selesai! 15 / 15 langkah'
+                        : `${totalChecked} / 15 selesai`;
+                }
+
+                if (nextGroundingStepBtn) {
+                    nextGroundingStepBtn.textContent = activeGStep < groundingStepsData.length - 1 ? 'Langkah Seterusnya' : 'Kembali Ke 5';
+                }
+            }
+
+            gChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const idx = Number(chip.getAttribute('data-gstep'));
+                    if (!Number.isNaN(idx)) {
+                        activeGStep = idx;
+                        renderGroundingUI();
+                    }
+                });
+            });
+
+            if (nextGroundingStepBtn) {
+                nextGroundingStepBtn.addEventListener('click', () => {
+                    activeGStep = (activeGStep + 1) % groundingStepsData.length;
+                    renderGroundingUI();
+                });
+            }
+
+            if (resetGroundingBtn) {
+                resetGroundingBtn.addEventListener('click', () => {
+                    checkedState.forEach(arr => arr.fill(false));
+                    activeGStep = 0;
+                    renderGroundingUI();
+                });
+            }
+
+            renderGroundingUI();
 
             // Logik Modal Paparan Canva Skrin Penuh
             const openCanvaBtn = document.getElementById('openCanvaModal');

@@ -375,7 +375,7 @@
         }
 
         /* ==========================================================================
-           INSTALL BOTTOM BAR (iOS & ANDROID)
+           INSTALL BOTTOM BAR & PROGRESS MODAL (iOS & ANDROID)
            ========================================================================== */
         .pwa-bottom-banner {
             display: none;
@@ -396,6 +396,52 @@
 
         .pwa-bottom-banner.visible {
             display: flex;
+        }
+
+        .install-progress-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3600;
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .install-progress-modal.active {
+            display: flex;
+        }
+
+        .install-progress-card {
+            background-color: var(--surface);
+            color: var(--primary);
+            border-radius: var(--radius-l);
+            max-width: 380px;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .install-progress-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 980px;
+            background-color: var(--lavender);
+            overflow: hidden;
+            margin: 18px 0 10px;
+        }
+
+        .install-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 980px;
+            background-color: var(--purple-dark);
+            transition: width 0.2s ease;
         }
 
         /* ==========================================================================
@@ -987,6 +1033,25 @@
             text-align: center;
         }
 
+        .footer-reset-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 14px;
+            border-radius: 980px;
+            border: 1px solid var(--border);
+            background: var(--background);
+            color: var(--purple-dark);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-reset-btn:hover {
+            color: #FFFFFF;
+            background: var(--purple-dark);
+        }
+
         /* ==========================================================================
            ANIMATIONS & REVEALS
            ========================================================================== */
@@ -1329,6 +1394,24 @@
         </div>
     </div>
 
+    <!-- POP-UP PERATUSAN & STATUS PEMASANGAN APLIKASI -->
+    <div class="install-progress-modal" id="installProgressModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="install-progress-card">
+            <img src="Media/IKONAPP.png" alt="Ikon Aplikasi" style="width: 52px; height: 52px; object-fit: cover; border-radius: 14px; margin: 0 auto 12px; display: block; background: var(--lavender);">
+            <h3 id="installProgressTitle" style="font-size: 1.15rem; font-weight: 700; color: var(--primary);">Sedang Memasang Aplikasi</h3>
+            <p id="installProgressDesc" style="font-size: 0.86rem; color: var(--secondary); margin-top: 4px;">Menyediakan UPK UiTM Sarawak untuk telefon anda...</p>
+
+            <div class="install-progress-track">
+                <div class="install-progress-fill" id="installProgressFill"></div>
+            </div>
+            <p id="installProgressPercent" style="font-size: 0.92rem; font-weight: 700; color: var(--purple-dark);">0%</p>
+
+            <button type="button" id="closeProgressModalBtn" class="btn-primary btn-samarahan" style="display: none; width: 100%; min-height: 42px; font-size: 0.88rem; margin-top: 16px;">
+                Selesai
+            </button>
+        </div>
+    </div>
+
     <!-- BAHAGIAN SLIDER / CAROUSEL HEBAHAN SLIDES -->
     <section id="hebahan" class="slider-section">
         <div class="container">
@@ -1668,6 +1751,7 @@
         <div class="container">
             <p style="font-weight: 500; color: var(--primary); margin-bottom: 4px;">Unit Psikologi & Kaunseling UiTM Cawangan Sarawak</p>
             <p>&copy; Hak Cipta Terpelihara. Bahagian Hal Ehwal Pelajar UiTM Cawangan Sarawak.</p>
+            <button type="button" class="footer-reset-btn" id="footerInstallAppBtn">Install Aplikasi</button>
         </div>
     </footer>
 
@@ -1730,23 +1814,45 @@
 
         document.addEventListener('DOMContentLoaded', () => {
 
+            const INSTALLED_STORAGE_KEY = 'upk_pwa_installed_flag_v5';
+
             const pwaBottomBanner = document.getElementById('pwaBottomBanner');
             const bannerInstallBtn = document.getElementById('bannerInstallBtn');
             const bannerDismissBtn = document.getElementById('bannerDismissBtn');
-            let deferredPrompt = null;
+            const footerInstallAppBtn = document.getElementById('footerInstallAppBtn');
 
+            const installProgressModal = document.getElementById('installProgressModal');
+            const installProgressTitle = document.getElementById('installProgressTitle');
+            const installProgressDesc = document.getElementById('installProgressDesc');
+            const installProgressFill = document.getElementById('installProgressFill');
+            const installProgressPercent = document.getElementById('installProgressPercent');
+            const closeProgressModalBtn = document.getElementById('closeProgressModalBtn');
+
+            let deferredPrompt = null;
+            let progressTimer = null;
             let isDismissed = false;
             const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-            // Bersihkan kunci localStorage lama supaya selepas uninstall & refresh banner muncul semula
-            try {
-                localStorage.removeItem('upk_pwa_installed_flag_v4');
-                localStorage.removeItem('upk_pwa_installed_v3');
-                localStorage.removeItem('upk_pwa_banner_dismissed_v3');
-            } catch (_) {}
-
             function isRunningStandalone() {
                 return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            }
+
+            function markAsInstalled() {
+                try {
+                    localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
+                } catch (_) {}
+            }
+
+            function isAlreadyInstalled() {
+                if (isRunningStandalone()) {
+                    markAsInstalled();
+                    return true;
+                }
+                try {
+                    return localStorage.getItem(INSTALLED_STORAGE_KEY) === '1';
+                } catch (_) {
+                    return false;
+                }
             }
 
             function hideBanner() {
@@ -1754,11 +1860,65 @@
             }
 
             function showBannerIfAllowed() {
-                if (!isRunningStandalone() && !isDismissed && isMobileDevice && pwaBottomBanner) {
+                if (!isAlreadyInstalled() && !isDismissed && isMobileDevice && pwaBottomBanner) {
                     pwaBottomBanner.classList.add('visible');
                 } else {
                     hideBanner();
                 }
+            }
+
+            function setProgressState(percent, titleText, descText, completed = false) {
+                const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+                if (installProgressFill) installProgressFill.style.width = `${clamped}%`;
+                if (installProgressPercent) installProgressPercent.textContent = `${clamped}%`;
+                if (titleText && installProgressTitle) installProgressTitle.textContent = titleText;
+                if (descText && installProgressDesc) installProgressDesc.textContent = descText;
+                if (closeProgressModalBtn) {
+                    closeProgressModalBtn.style.display = completed ? 'inline-flex' : 'none';
+                }
+            }
+
+            function showInstallSuccessPopup() {
+                clearInterval(progressTimer);
+                setProgressState(
+                    100,
+                    'Install Telah Berjaya',
+                    'Aplikasi UPK UiTM Sarawak telah berjaya diletakkan pada telefon anda.',
+                    true
+                );
+            }
+
+            function startInstallProgressPopup() {
+                clearInterval(progressTimer);
+                if (installProgressModal) {
+                    installProgressModal.classList.add('active');
+                    installProgressModal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+                setProgressState(0, 'Sedang Memasang Aplikasi', 'Memuat turun dan meletakkan ikon pada telefon...', false);
+
+                let current = 0;
+                progressTimer = setInterval(() => {
+                    current += 20;
+                    if (current < 100) {
+                        setProgressState(current, 'Sedang Memasang Aplikasi', `Memproses pemasangan (${current}%)...`, false);
+                    } else {
+                        markAsInstalled();
+                        hideBanner();
+                        showInstallSuccessPopup();
+                    }
+                }, 180);
+            }
+
+            if (closeProgressModalBtn) {
+                closeProgressModalBtn.addEventListener('click', () => {
+                    clearInterval(progressTimer);
+                    if (installProgressModal) {
+                        installProgressModal.classList.remove('active');
+                        installProgressModal.setAttribute('aria-hidden', 'true');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
             }
 
             showBannerIfAllowed();
@@ -1776,23 +1936,27 @@
 
             window.addEventListener('appinstalled', () => {
                 deferredPrompt = null;
+                markAsInstalled();
                 hideBanner();
+                showInstallSuccessPopup();
             });
 
             async function handleInstallAction() {
                 if (deferredPrompt) {
-                    deferredPrompt.prompt();
-                    const choice = await deferredPrompt.userChoice;
+                    const promptEvent = deferredPrompt;
                     deferredPrompt = null;
+                    promptEvent.prompt();
+                    const choice = await promptEvent.userChoice;
                     if (choice && choice.outcome === 'accepted') {
-                        hideBanner();
+                        startInstallProgressPopup();
                     }
                 } else {
-                    hideBanner();
+                    startInstallProgressPopup();
                 }
             }
 
             if (bannerInstallBtn) bannerInstallBtn.addEventListener('click', handleInstallAction);
+            if (footerInstallAppBtn) footerInstallAppBtn.addEventListener('click', handleInstallAction);
             if (bannerDismissBtn) {
                 bannerDismissBtn.addEventListener('click', () => {
                     isDismissed = true;

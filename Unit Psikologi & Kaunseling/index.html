@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="UPK UiTM Sarawak">
-    <link id="apple-touch-icon" rel="apple-touch-icon" href="Media/IKONAPP.png">
+    <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="Media/IKONAPP.png">
     <link id="pwa-icon" rel="icon" type="image/png" href="Media/IKONAPP.png">
     <link id="pwa-manifest" rel="manifest" href="">
 
@@ -434,8 +434,62 @@
         }
 
         /* ==========================================================================
-           INSTALL BOTTOM BAR (iOS & ANDROID)
+           iOS HOME SCREEN MODAL & BOTTOM BAR
            ========================================================================== */
+        .ios-install-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3800;
+            background-color: rgba(17, 17, 22, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .ios-install-modal.active {
+            display: flex;
+        }
+
+        .ios-install-card {
+            background-color: var(--surface);
+            color: var(--primary);
+            border-radius: var(--radius-xl);
+            max-width: 410px;
+            width: 100%;
+            padding: 26px 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .ios-step-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 0.88rem;
+            color: var(--secondary);
+            line-height: 1.45;
+        }
+
+        .ios-step-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--lavender);
+            color: var(--purple-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
         .pwa-bottom-banner {
             display: none;
             position: fixed;
@@ -795,7 +849,6 @@
             z-index: 2;
         }
 
-        /* Bentuk 1: Box Breathing -> Kotak */
         .breath-visual-stage[data-shape="box"] .breath-orb,
         .breath-visual-stage[data-shape="box"] .breath-ripple-wave,
         .breath-visual-stage[data-shape="box"] .breath-aura-ring {
@@ -820,7 +873,6 @@
             50% { transform: scale(1.26); opacity: 0.16; }
         }
 
-        /* Bentuk 2: 4-7-8 Tenang -> Bulatan */
         .breath-visual-stage[data-shape="relax"] .breath-orb,
         .breath-visual-stage[data-shape="relax"] .breath-ripple-wave,
         .breath-visual-stage[data-shape="relax"] .breath-aura-ring {
@@ -845,7 +897,6 @@
             50% { transform: scale(1.36); opacity: 0.18; }
         }
 
-        /* Bentuk 3: Sigh (3-2-6) -> Titisan / Bujur Lembut */
         .breath-visual-stage[data-shape="sigh"] .breath-orb,
         .breath-visual-stage[data-shape="sigh"] .breath-ripple-wave,
         .breath-visual-stage[data-shape="sigh"] .breath-aura-ring {
@@ -1823,6 +1874,46 @@
         </div>
     </div>
 
+    <!-- POP-UP PANDUAN LETAK DI SKRIN UTAMA iOS -->
+    <div class="ios-install-modal" id="iosInstallModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Letak Aplikasi di Skrin Utama iOS">
+        <div class="ios-install-card">
+            <span class="tag-label" style="margin-bottom: 4px;">iPhone &amp; iPad (Safari)</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">Letak Aplikasi di Skrin Utama</h3>
+            <p style="font-size: 0.86rem; color: var(--secondary); margin-top: 4px;">
+                Ikuti 2 langkah mudah ini di Safari untuk meletakkan ikon <strong>UPK UiTM Sarawak</strong> terus ke skrin telefon anda:
+            </p>
+
+            <div class="ios-step-row">
+                <span class="ios-step-badge">1</span>
+                <span>Ketik ikon <strong>Share</strong> (kotak dengan anak panah ke atas) di bar pelayar Safari.</span>
+            </div>
+
+            <div class="ios-step-row">
+                <span class="ios-step-badge">2</span>
+                <span>Pilih <strong>Add to Home Screen</strong>, kemudian ketik <strong>Add</strong> di penjuru atas kanan.</span>
+            </div>
+
+            <button type="button" class="btn-primary btn-samarahan" id="closeIosInstallModalBtn" style="width: 100%; min-height: 42px; font-size: 0.88rem; margin-top: 20px;">
+                Faham
+            </button>
+        </div>
+    </div>
+
+    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH -->
+    <div class="pwa-bottom-banner" id="pwaBottomBanner" role="region" aria-label="Pasang Aplikasi">
+        <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+            <img id="bannerAppIcon" src="Media/IKONAPP.png" alt="Logo Aplikasi" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; background: var(--lavender); flex-shrink: 0;">
+            <div style="min-width: 0;">
+                <p id="bannerTitle" style="font-size: 0.82rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">UPK UiTM Sarawak</p>
+                <p id="bannerDesc" style="font-size: 0.72rem; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Buka terus dari skrin utama tanpa pelayar</p>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <button type="button" id="bannerInstallBtn" style="background: var(--purple-dark); color: #fff; border: none; padding: 7px 14px; border-radius: 980px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">Pasang</button>
+            <button type="button" id="bannerDismissBtn" aria-label="Tutup banner" style="background: transparent; color: var(--secondary); border: none; padding: 4px 6px; font-size: 1rem; cursor: pointer;">&times;</button>
+        </div>
+    </div>
+
     <!-- HEADER NAVIGATION BAR DI ATAS -->
     <header class="header-navbar" aria-label="Navigasi Utama">
         <div class="header-top">
@@ -1882,21 +1973,6 @@
             </div>
         </nav>
     </header>
-
-    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH -->
-    <div class="pwa-bottom-banner" id="pwaBottomBanner" role="region" aria-label="Pasang Aplikasi">
-        <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-            <img id="bannerAppIcon" src="Media/IKONAPP.png" alt="Logo Aplikasi" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; background: var(--lavender); flex-shrink: 0;">
-            <div style="min-width: 0;">
-                <p id="bannerTitle" style="font-size: 0.82rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">UPK UiTM Sarawak</p>
-                <p id="bannerDesc" style="font-size: 0.72rem; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Buka terus dari skrin utama tanpa pelayar</p>
-            </div>
-        </div>
-        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-            <button type="button" id="bannerInstallBtn" style="background: var(--purple-dark); color: #fff; border: none; padding: 7px 14px; border-radius: 980px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">Pasang</button>
-            <button type="button" id="bannerDismissBtn" aria-label="Tutup banner" style="background: transparent; color: var(--secondary); border: none; padding: 4px 6px; font-size: 1rem; cursor: pointer;">&times;</button>
-        </div>
-    </div>
 
     <!-- BAHAGIAN SLIDER / CAROUSEL HEBAHAN SLIDES -->
     <section id="hebahan" class="slider-section">
@@ -2024,7 +2100,7 @@
                         <span class="tag-label" style="margin-bottom: 6px; color: #D95272;">Latihan Pernafasan</span>
                         <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; color: #3B121D;">Breathing Techniques</h3>
                         <p id="breathTechniqueDesc" style="font-size: 0.88rem; color: #6E3B49;">
-                            Tarik nafas 4 saat, tahan 4 saat, hembus 4 saat, kosongkan 4 saat untuk tenangkan diri.
+                            Tarik nafas 4 saat, tahan 4 saat, hembus 4 saat, kosongkan 4 saat dalam bentuk kotak.
                         </p>
 
                         <div class="breath-technique-pills" role="tablist" aria-label="Pilih Teknik Pernafasan">
@@ -2482,8 +2558,12 @@
             const bannerDismissBtn = document.getElementById('bannerDismissBtn');
             const footerInstallAppBtn = document.getElementById('footerInstallAppBtn');
 
+            const iosInstallModal = document.getElementById('iosInstallModal');
+            const closeIosInstallModalBtn = document.getElementById('closeIosInstallModalBtn');
+
             let deferredPrompt = null;
             let isDismissed = false;
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
             const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
             function isRunningStandalone() {
@@ -2520,6 +2600,31 @@
                 }
             }
 
+            function openIosInstallModal() {
+                if (iosInstallModal) {
+                    iosInstallModal.classList.add('active');
+                    iosInstallModal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeIosInstallModal() {
+                if (iosInstallModal) {
+                    iosInstallModal.classList.remove('active');
+                    iosInstallModal.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            if (closeIosInstallModalBtn) {
+                closeIosInstallModalBtn.addEventListener('click', closeIosInstallModal);
+            }
+            if (iosInstallModal) {
+                iosInstallModal.addEventListener('click', (e) => {
+                    if (e.target === iosInstallModal) closeIosInstallModal();
+                });
+            }
+
             showBannerIfAllowed();
 
             window.addEventListener('pageshow', () => {
@@ -2549,6 +2654,8 @@
                         markAsInstalled();
                         hideBanner();
                     }
+                } else if (isIOS) {
+                    openIosInstallModal();
                 }
             }
 

@@ -1040,6 +1040,26 @@
             text-align: center;
         }
 
+        .footer-reinstall-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 8px 16px;
+            border-radius: 980px;
+            border: 1px solid var(--border);
+            background-color: var(--background);
+            color: var(--purple-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-reinstall-btn:hover {
+            background-color: var(--lavender);
+        }
+
         /* ==========================================================================
            ANIMATIONS & REVEALS
            ========================================================================== */
@@ -1367,7 +1387,7 @@
         </nav>
     </header>
 
-    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH (MUNCUL SEMULA SELEPAS UNINSTALL) -->
+    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH (MUNCUL SEMULA SELEPAS REFRESH PADA iOS) -->
     <div class="pwa-bottom-banner" id="pwaBottomBanner" role="region" aria-label="Pasang Aplikasi">
         <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
             <img id="bannerAppIcon" src="Media/IKONAPP.png" alt="Logo Aplikasi" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; background: var(--lavender); flex-shrink: 0;">
@@ -1765,6 +1785,9 @@
         <div class="container">
             <p style="font-weight: 500; color: var(--primary); margin-bottom: 4px;">Unit Psikologi & Kaunseling UiTM Cawangan Sarawak</p>
             <p>&copy; Hak Cipta Terpelihara. Bahagian Hal Ehwal Pelajar UiTM Cawangan Sarawak.</p>
+            <button type="button" class="footer-reinstall-btn" id="footerOpenInstallBtn">
+                <span>Install Aplikasi</span>
+            </button>
         </div>
     </footer>
 
@@ -1828,7 +1851,6 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             const INSTALL_STORAGE_KEY = 'upk_pwa_installed_v3';
-            const DISMISS_STORAGE_KEY = 'upk_pwa_banner_dismissed_v3';
 
             const closeInstallBtn = document.getElementById('closeInstallModal');
             const installModal = document.getElementById('installModal');
@@ -1837,32 +1859,40 @@
             const pwaBottomBanner = document.getElementById('pwaBottomBanner');
             const bannerInstallBtn = document.getElementById('bannerInstallBtn');
             const bannerDismissBtn = document.getElementById('bannerDismissBtn');
+            const footerOpenInstallBtn = document.getElementById('footerOpenInstallBtn');
             const installDeviceNote = document.getElementById('installDeviceNote');
             let deferredPrompt = null;
 
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-            // Jika sedang dibuka dalam pelayar biasa (bukan standalone), buang tanda terpasang lama supaya selepas uninstall ia boleh muncul semula
-            if (isStandalone) {
-                try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
-            } else {
-                try { localStorage.removeItem(INSTALL_STORAGE_KEY); } catch (_) {}
-            }
-
+            // Tidak menyimpan status tutup dalam storage supaya selepas refresh halaman pada iOS, banner sentiasa muncul semula
             let isDismissed = false;
+
             try {
-                isDismissed = localStorage.getItem(DISMISS_STORAGE_KEY) === '1';
+                localStorage.removeItem('upk_pwa_banner_dismissed_v3');
+                sessionStorage.removeItem('upk_pwa_banner_dismissed_session_v3');
             } catch (_) {}
 
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
             const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            function checkStandalone() {
+                return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            }
 
             function hideBanner() {
                 if (pwaBottomBanner) pwaBottomBanner.classList.remove('visible');
             }
 
             function showBannerIfAllowed() {
-                if (!isStandalone && !isDismissed && isMobileDevice && pwaBottomBanner) {
+                const standalone = checkStandalone();
+                try {
+                    if (standalone) {
+                        localStorage.setItem(INSTALL_STORAGE_KEY, '1');
+                    } else {
+                        localStorage.removeItem(INSTALL_STORAGE_KEY);
+                    }
+                } catch (_) {}
+
+                if (!standalone && !isDismissed && isMobileDevice && pwaBottomBanner) {
                     pwaBottomBanner.classList.add('visible');
                 }
             }
@@ -1896,6 +1926,11 @@
             }
 
             showBannerIfAllowed();
+
+            window.addEventListener('pageshow', () => {
+                isDismissed = false;
+                showBannerIfAllowed();
+            });
 
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
@@ -1935,9 +1970,11 @@
             if (bannerDismissBtn) {
                 bannerDismissBtn.addEventListener('click', () => {
                     isDismissed = true;
-                    try { localStorage.setItem(DISMISS_STORAGE_KEY, '1'); } catch (_) {}
                     hideBanner();
                 });
+            }
+            if (footerOpenInstallBtn) {
+                footerOpenInstallBtn.addEventListener('click', openInstallGuide);
             }
             if (triggerNativeInstall) triggerNativeInstall.addEventListener('click', handleInstallAction);
             if (closeInstallBtn) closeInstallBtn.addEventListener('click', closeInstallGuide);

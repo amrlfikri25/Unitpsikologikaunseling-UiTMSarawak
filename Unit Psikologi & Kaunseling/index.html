@@ -1730,8 +1730,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
 
-            const INSTALLED_STORAGE_KEY = 'upk_pwa_installed_flag_v4';
-
             const pwaBottomBanner = document.getElementById('pwaBottomBanner');
             const bannerInstallBtn = document.getElementById('bannerInstallBtn');
             const bannerDismissBtn = document.getElementById('bannerDismissBtn');
@@ -1740,26 +1738,15 @@
             let isDismissed = false;
             const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
+            // Bersihkan kunci localStorage lama supaya selepas uninstall & refresh banner muncul semula
+            try {
+                localStorage.removeItem('upk_pwa_installed_flag_v4');
+                localStorage.removeItem('upk_pwa_installed_v3');
+                localStorage.removeItem('upk_pwa_banner_dismissed_v3');
+            } catch (_) {}
+
             function isRunningStandalone() {
                 return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            }
-
-            function markAsInstalled() {
-                try {
-                    localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
-                } catch (_) {}
-            }
-
-            function isAlreadyInstalled() {
-                if (isRunningStandalone()) {
-                    markAsInstalled();
-                    return true;
-                }
-                try {
-                    return localStorage.getItem(INSTALLED_STORAGE_KEY) === '1';
-                } catch (_) {
-                    return false;
-                }
             }
 
             function hideBanner() {
@@ -1767,7 +1754,7 @@
             }
 
             function showBannerIfAllowed() {
-                if (!isAlreadyInstalled() && !isDismissed && isMobileDevice && pwaBottomBanner) {
+                if (!isRunningStandalone() && !isDismissed && isMobileDevice && pwaBottomBanner) {
                     pwaBottomBanner.classList.add('visible');
                 } else {
                     hideBanner();
@@ -1789,7 +1776,6 @@
 
             window.addEventListener('appinstalled', () => {
                 deferredPrompt = null;
-                markAsInstalled();
                 hideBanner();
             });
 
@@ -1799,7 +1785,6 @@
                     const choice = await deferredPrompt.userChoice;
                     deferredPrompt = null;
                     if (choice && choice.outcome === 'accepted') {
-                        markAsInstalled();
                         hideBanner();
                     }
                 } else {

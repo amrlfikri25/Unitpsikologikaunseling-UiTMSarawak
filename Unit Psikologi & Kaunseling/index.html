@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Unit Psikologi dan Kaunseling | UiTM Cawangan Sarawak</title>
     <meta name="description" content="Portal Rasmi Tempahan Sesi Kaunseling, Hubungi Pegawai Psikologi, dan Penilaian Perkhidmatan Kaunseling UiTM Cawangan Sarawak.">
+
+    <!-- PWA & Mobile App Meta Tags (iOS & Android) -->
+    <meta name="theme-color" content="#4C1D95">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="UPK UiTM Sarawak">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="Media/IKONAPP.png">
+    <link id="pwa-icon" rel="icon" type="image/png" href="Media/IKONAPP.png">
+    <link id="pwa-manifest" rel="manifest" href="">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -277,6 +288,7 @@
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             border-bottom: 1px solid var(--border);
+            padding-top: env(safe-area-inset-top);
         }
 
         .header-top {
@@ -288,6 +300,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
         }
 
         .brand-logo {
@@ -362,10 +375,87 @@
         }
 
         /* ==========================================================================
+           INSTALL GUIDE MODAL & BOTTOM BAR (iOS & ANDROID)
+           ========================================================================== */
+        .install-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3500;
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .install-modal.active {
+            display: flex;
+        }
+
+        .install-modal-card {
+            background-color: var(--surface);
+            color: var(--primary);
+            border-radius: var(--radius-l);
+            max-width: 460px;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .install-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 14px;
+            font-size: 0.92rem;
+            color: var(--secondary);
+        }
+
+        .install-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--lavender);
+            color: var(--purple-dark);
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pwa-bottom-banner {
+            display: none;
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+            z-index: 2500;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+            border-radius: var(--radius-m);
+            padding: 12px 16px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pwa-bottom-banner.visible {
+            display: flex;
+        }
+
+        /* ==========================================================================
            BAHAGIAN SLIDER / CAROUSEL HEBAHAN
            ========================================================================== */
         .slider-section {
-            padding-top: 118px;
+            padding-top: calc(118px + env(safe-area-inset-top));
             padding-bottom: 20px;
         }
 
@@ -944,7 +1034,7 @@
         .footer {
             background-color: var(--surface);
             border-top: 1px solid var(--border);
-            padding: 40px 0;
+            padding: 40px 0 calc(40px + env(safe-area-inset-bottom));
             font-size: 0.88rem;
             color: var(--secondary);
             text-align: center;
@@ -1113,7 +1203,7 @@
             }
 
             .slider-section {
-                padding-top: 82px; 
+                padding-top: calc(82px + env(safe-area-inset-top)); 
                 padding-bottom: 16px;
             }
 
@@ -1276,6 +1366,65 @@
             </div>
         </nav>
     </header>
+
+    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH (HILANG AUTOMATIK SELEPAS DIPASANG) -->
+    <div class="pwa-bottom-banner" id="pwaBottomBanner" role="region" aria-label="Pasang Aplikasi">
+        <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+            <img id="bannerAppIcon" src="Media/IKONAPP.png" alt="Logo Aplikasi" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; background: var(--lavender); flex-shrink: 0;">
+            <div style="min-width: 0;">
+                <p style="font-size: 0.82rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">UPK UiTM Sarawak</p>
+                <p style="font-size: 0.72rem; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Buka terus dari skrin utama tanpa pelayar</p>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <button type="button" id="bannerInstallBtn" style="background: var(--purple-dark); color: #fff; border: none; padding: 7px 14px; border-radius: 980px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">Pasang</button>
+            <button type="button" id="bannerDismissBtn" aria-label="Tutup banner" style="background: transparent; color: var(--secondary); border: none; padding: 4px 6px; font-size: 1rem; cursor: pointer;">&times;</button>
+        </div>
+    </div>
+
+    <!-- MODAL PANDUAN PASANG KE TELEFON (iOS & ANDROID) -->
+    <div class="install-modal" id="installModal" aria-hidden="true">
+        <div class="install-modal-card">
+            <button type="button" class="canva-modal-close" id="closeInstallModal" style="background: var(--background); color: var(--primary); border-color: var(--border); top: 14px; right: 14px;" aria-label="Tutup">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <span class="tag-label" style="margin-bottom: 6px;">Akses Tanpa Paparan Web</span>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">Letakkan di Skrin Utama Telefon</h3>
+            <p style="font-size: 0.88rem; color: var(--secondary);" id="installDeviceNote">
+                Simpan portal UPK UiTM Sarawak ke skrin utama telefon untuk membukanya secara terus tanpa bar alamat pelayar.
+            </p>
+
+            <div id="nativeInstallWrap" style="display: none; margin-top: 16px;">
+                <button type="button" class="btn-primary btn-samarahan" id="triggerNativeInstall" style="width: 100%; min-height: 46px; font-size: 0.92rem;">
+                    Pasang Terus ke Telefon Sekarang
+                </button>
+            </div>
+
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+                <p style="font-size: 0.85rem; font-weight: 700; color: var(--primary);">iPhone / iPad (Safari):</p>
+                <div class="install-step">
+                    <span class="install-step-num">1</span>
+                    <span>Ketik ikon <strong>Share</strong> (kotak dengan anak panah ke atas) di bar Safari.</span>
+                </div>
+                <div class="install-step">
+                    <span class="install-step-num">2</span>
+                    <span>Pilih <strong>Add to Home Screen</strong>, kemudian ketik <strong>Add</strong>.</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+                <p style="font-size: 0.85rem; font-weight: 700; color: var(--primary);">Android (Chrome):</p>
+                <div class="install-step">
+                    <span class="install-step-num">1</span>
+                    <span>Ketik ikon <strong>Menu (⋮)</strong> di penjuru atas kanan Chrome.</span>
+                </div>
+                <div class="install-step">
+                    <span class="install-step-num">2</span>
+                    <span>Pilih <strong>Add to Home screen</strong> atau <strong>Install app</strong>.</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- BAHAGIAN SLIDER / CAROUSEL HEBAHAN SLIDES -->
     <section id="hebahan" class="slider-section">
@@ -1619,9 +1768,201 @@
         </div>
     </footer>
 
-    <!-- INTERACTION LOGIC (VANILLA JS) -->
+    <!-- INTERACTION LOGIC (VANILLA JS + PWA) -->
     <script>
+        // Gantikan dengan pautan atau laluan fail logo aplikasi anda sendiri
+        const APP_ICON_URL = 'Media/IKONAPP.png';
+
+        (function setupPWA() {
+            const fallbackLogo = 'Media/LogoUPK.png';
+            const sourceIcon = APP_ICON_URL || fallbackLogo;
+
+            const bannerIcon = document.getElementById('bannerAppIcon');
+            if (bannerIcon) bannerIcon.src = sourceIcon;
+
+            function buildSquareIcon(size, callback) {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#4C1D95';
+                ctx.fillRect(0, 0, size, size);
+
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    const pad = size * 0.12;
+                    const maxW = size - pad * 2;
+                    const maxH = size - pad * 2;
+                    const scale = Math.min(maxW / img.width, maxH / img.height);
+                    const drawW = img.width * scale;
+                    const drawH = img.height * scale;
+                    const x = (size - drawW) / 2;
+                    const y = (size - drawH) / 2;
+
+                    ctx.drawImage(img, x, y, drawW, drawH);
+                    callback(canvas.toDataURL('image/png'));
+                };
+                img.onerror = () => callback(sourceIcon);
+                img.src = sourceIcon;
+            }
+
+            function applyManifest(icon192, icon512) {
+                const basePath = location.pathname.replace(/[^/]*$/, '') || './';
+                const manifestObj = {
+                    name: 'Unit Psikologi dan Kaunseling | UiTM Cawangan Sarawak',
+                    short_name: 'UPK UiTM Sarawak',
+                    description: 'Portal Rasmi Tempahan Sesi Kaunseling, Hubungi Pegawai Psikologi, dan Penilaian Perkhidmatan Kaunseling UiTM Cawangan Sarawak.',
+                    start_url: location.pathname || './',
+                    scope: basePath,
+                    display: 'standalone',
+                    background_color: '#F5F5F7',
+                    theme_color: '#4C1D95',
+                    orientation: 'portrait-primary',
+                    icons: [
+                        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' }
+                    ]
+                };
+
+                const manifestEl = document.getElementById('pwa-manifest');
+                if (manifestEl) {
+                    manifestEl.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+                }
+
+                const appleIcon = document.getElementById('apple-touch-icon');
+                if (appleIcon) appleIcon.href = icon192;
+
+                const favIcon = document.getElementById('pwa-icon');
+                if (favIcon) favIcon.href = icon192;
+            }
+
+            applyManifest(sourceIcon, sourceIcon);
+            buildSquareIcon(192, (icon192) => {
+                buildSquareIcon(512, (icon512) => {
+                    applyManifest(icon192, icon512);
+                });
+            });
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                const swCode = `
+                    self.addEventListener('install', () => self.skipWaiting());
+                    self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swURL = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swURL, { scope: './' }).catch(() => {});
+            }
+        })();
+
         document.addEventListener('DOMContentLoaded', () => {
+
+            // Logik Pemasangan App (Banner Bawah Sahaja & Sembunyi Selepas Dipasang)
+            const INSTALL_STORAGE_KEY = 'upk_pwa_installed_v1';
+            const DISMISS_STORAGE_KEY = 'upk_pwa_banner_dismissed_v1';
+
+            const closeInstallBtn = document.getElementById('closeInstallModal');
+            const installModal = document.getElementById('installModal');
+            const nativeInstallWrap = document.getElementById('nativeInstallWrap');
+            const triggerNativeInstall = document.getElementById('triggerNativeInstall');
+            const pwaBottomBanner = document.getElementById('pwaBottomBanner');
+            const bannerInstallBtn = document.getElementById('bannerInstallBtn');
+            const bannerDismissBtn = document.getElementById('bannerDismissBtn');
+            let deferredPrompt = null;
+
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
+            }
+
+            let isInstalled = false;
+            let isDismissed = false;
+            try {
+                isInstalled = localStorage.getItem(INSTALL_STORAGE_KEY) === '1';
+                isDismissed = localStorage.getItem(DISMISS_STORAGE_KEY) === '1';
+            } catch (_) {}
+
+            const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            function hideBanner() {
+                if (pwaBottomBanner) pwaBottomBanner.classList.remove('visible');
+            }
+
+            function openInstallGuide() {
+                if (installModal) {
+                    installModal.classList.add('active');
+                    installModal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeInstallGuide() {
+                if (installModal) {
+                    installModal.classList.remove('active');
+                    installModal.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            if (!isStandalone && !isInstalled && !isDismissed && isMobileDevice && pwaBottomBanner) {
+                pwaBottomBanner.classList.add('visible');
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if (isStandalone || isInstalled) return;
+                if (nativeInstallWrap) nativeInstallWrap.style.display = 'block';
+                if (!isDismissed && pwaBottomBanner) pwaBottomBanner.classList.add('visible');
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredPrompt = null;
+                isInstalled = true;
+                try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
+                if (nativeInstallWrap) nativeInstallWrap.style.display = 'none';
+                hideBanner();
+                closeInstallGuide();
+            });
+
+            async function handleInstallAction() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const choice = await deferredPrompt.userChoice;
+                    deferredPrompt = null;
+                    if (nativeInstallWrap) nativeInstallWrap.style.display = 'none';
+                    if (choice && choice.outcome === 'accepted') {
+                        isInstalled = true;
+                        try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
+                        hideBanner();
+                    }
+                    closeInstallGuide();
+                } else {
+                    openInstallGuide();
+                }
+            }
+
+            if (bannerInstallBtn) bannerInstallBtn.addEventListener('click', handleInstallAction);
+            if (bannerDismissBtn) {
+                bannerDismissBtn.addEventListener('click', () => {
+                    isDismissed = true;
+                    try { localStorage.setItem(DISMISS_STORAGE_KEY, '1'); } catch (_) {}
+                    hideBanner();
+                });
+            }
+            if (triggerNativeInstall) triggerNativeInstall.addEventListener('click', handleInstallAction);
+            if (closeInstallBtn) closeInstallBtn.addEventListener('click', closeInstallGuide);
+
+            if (installModal) {
+                installModal.addEventListener('click', (e) => {
+                    if (e.target === installModal) closeInstallGuide();
+                });
+            }
 
             // Logik Modal Paparan Canva Skrin Penuh
             const openCanvaBtn = document.getElementById('openCanvaModal');

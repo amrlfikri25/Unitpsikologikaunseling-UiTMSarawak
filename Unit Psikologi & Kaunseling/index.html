@@ -1367,7 +1367,7 @@
         </nav>
     </header>
 
-    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH (HILANG AUTOMATIK SELEPAS DIPASANG) -->
+    <!-- BANNER PEMASANGAN PANTAS DI BAHAGIAN BAWAH (MUNCUL SEMULA SELEPAS UNINSTALL) -->
     <div class="pwa-bottom-banner" id="pwaBottomBanner" role="region" aria-label="Pasang Aplikasi">
         <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
             <img id="bannerAppIcon" src="Media/IKONAPP.png" alt="Logo Aplikasi" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; background: var(--lavender); flex-shrink: 0;">
@@ -1827,8 +1827,8 @@
 
         document.addEventListener('DOMContentLoaded', () => {
 
-            const INSTALL_STORAGE_KEY = 'upk_pwa_installed_v2';
-            const DISMISS_STORAGE_KEY = 'upk_pwa_banner_dismissed_v2';
+            const INSTALL_STORAGE_KEY = 'upk_pwa_installed_v3';
+            const DISMISS_STORAGE_KEY = 'upk_pwa_banner_dismissed_v3';
 
             const closeInstallBtn = document.getElementById('closeInstallModal');
             const installModal = document.getElementById('installModal');
@@ -1841,14 +1841,16 @@
             let deferredPrompt = null;
 
             const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+            // Jika sedang dibuka dalam pelayar biasa (bukan standalone), buang tanda terpasang lama supaya selepas uninstall ia boleh muncul semula
             if (isStandalone) {
                 try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
+            } else {
+                try { localStorage.removeItem(INSTALL_STORAGE_KEY); } catch (_) {}
             }
 
-            let isInstalled = false;
             let isDismissed = false;
             try {
-                isInstalled = localStorage.getItem(INSTALL_STORAGE_KEY) === '1';
                 isDismissed = localStorage.getItem(DISMISS_STORAGE_KEY) === '1';
             } catch (_) {}
 
@@ -1859,14 +1861,23 @@
                 if (pwaBottomBanner) pwaBottomBanner.classList.remove('visible');
             }
 
+            function showBannerIfAllowed() {
+                if (!isStandalone && !isDismissed && isMobileDevice && pwaBottomBanner) {
+                    pwaBottomBanner.classList.add('visible');
+                }
+            }
+
             function openInstallGuide() {
+                if (nativeInstallWrap) {
+                    nativeInstallWrap.style.display = deferredPrompt ? 'block' : 'none';
+                }
                 if (installDeviceNote) {
                     if (isIOS) {
                         installDeviceNote.textContent = 'Pada iPhone/iPad, gunakan menu Share > Add to Home Screen dalam Safari untuk meletakkan ikon ke skrin utama.';
                     } else if (deferredPrompt) {
                         installDeviceNote.textContent = 'Ketik butang di bawah untuk memaparkan dialog pemasangan aplikasi pada telefon anda.';
                     } else {
-                        installDeviceNote.textContent = 'Jika tetingkap pemasangan tidak keluar secara automatik, gunakan menu pelayar (⋮) untuk menambah ke skrin utama dan semak Home Screen atau App Drawer.';
+                        installDeviceNote.textContent = 'Jika tetingkap pemasangan tidak muncul secara automatik selepas nyahpasang, gunakan menu pelayar (⋮) > Add to Home screen / Install app untuk memasang semula.';
                     }
                 }
                 if (installModal) {
@@ -1884,21 +1895,18 @@
                 }
             }
 
-            if (!isStandalone && !isInstalled && !isDismissed && isMobileDevice && pwaBottomBanner) {
-                pwaBottomBanner.classList.add('visible');
-            }
+            showBannerIfAllowed();
 
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 deferredPrompt = e;
-                if (isStandalone || isInstalled) return;
+                try { localStorage.removeItem(INSTALL_STORAGE_KEY); } catch (_) {}
                 if (nativeInstallWrap) nativeInstallWrap.style.display = 'block';
-                if (!isDismissed && pwaBottomBanner) pwaBottomBanner.classList.add('visible');
+                showBannerIfAllowed();
             });
 
             window.addEventListener('appinstalled', () => {
                 deferredPrompt = null;
-                isInstalled = true;
                 try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
                 if (nativeInstallWrap) nativeInstallWrap.style.display = 'none';
                 hideBanner();
@@ -1912,7 +1920,6 @@
                     deferredPrompt = null;
                     if (nativeInstallWrap) nativeInstallWrap.style.display = 'none';
                     if (choice && choice.outcome === 'accepted') {
-                        isInstalled = true;
                         try { localStorage.setItem(INSTALL_STORAGE_KEY, '1'); } catch (_) {}
                         hideBanner();
                         closeInstallGuide();

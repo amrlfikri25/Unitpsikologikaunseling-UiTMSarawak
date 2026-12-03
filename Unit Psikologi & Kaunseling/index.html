@@ -651,6 +651,54 @@
             color: var(--accent);
         }
 
+        /* Butang Install Aplikasi Hijau Muda di Sidebar */
+        .sidebar-install-green {
+            width: 100%;
+            text-align: left;
+            background-color: rgba(37, 211, 102, 0.14);
+            color: #15803D;
+            border: 1px solid rgba(37, 211, 102, 0.32);
+            font-weight: 600;
+            margin-top: 4px;
+            box-shadow: 0 2px 10px rgba(37, 211, 102, 0.1);
+        }
+
+        .sidebar-install-green svg {
+            color: #16A34A;
+        }
+
+        .sidebar-install-green:hover {
+            background-color: #25D366;
+            color: #FFFFFF;
+            border-color: #25D366;
+            transform: translateX(3px);
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.25);
+        }
+
+        .sidebar-install-green:hover svg {
+            color: #FFFFFF;
+        }
+
+        html[data-theme="dark"] .sidebar-install-green {
+            background-color: rgba(37, 211, 102, 0.18);
+            color: #4ADE80;
+            border-color: rgba(74, 222, 128, 0.35);
+        }
+
+        html[data-theme="dark"] .sidebar-install-green svg {
+            color: #4ADE80;
+        }
+
+        html[data-theme="dark"] .sidebar-install-green:hover {
+            background-color: #22C55E;
+            color: #FFFFFF;
+            border-color: #22C55E;
+        }
+
+        html[data-theme="dark"] .sidebar-install-green:hover svg {
+            color: #FFFFFF;
+        }
+
         .sidebar-footer-settings {
             padding-top: 16px;
             border-top: 1px solid var(--border);
@@ -1879,32 +1927,6 @@
             transition: var(--theme-transition);
         }
 
-        .footer-install-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 14px;
-            padding: 10px 22px;
-            border-radius: 980px;
-            border: none;
-            background-color: var(--accent-red);
-            color: #FFFFFF;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(255, 59, 48, 0.25);
-            transition: var(--transition);
-        }
-
-        .footer-install-btn:hover {
-            background-color: var(--accent-red-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 59, 48, 0.35);
-        }
-
-        .footer-install-btn:active { transform: scale(0.97); }
-
         @media (prefers-reduced-motion: reduce) {
             .tip-icon-badge, .breath-aura-ring, .breath-orb, .breath-ripple-wave, .grounding-sense-graphic, .positive-quote-card, .left-sidebar, .sidebar-backdrop, .app-views-container > section {
                 animation: none;
@@ -2210,7 +2232,7 @@
                             </a>
                         </li>
                         <li>
-                            <button type="button" class="sidebar-nav-item" id="sidebarInstallBtn" style="width: 100%; border: none; background: transparent; text-align: left;">
+                            <button type="button" class="sidebar-nav-item sidebar-install-green" id="sidebarInstallBtn">
                                 <span class="sidebar-nav-item-left">
                                     <i data-lucide="smartphone"></i>
                                     <span>Install Aplikasi Mudah Alih</span>
@@ -2784,9 +2806,9 @@
                         <div class="counselor-card">
                             <div>
                                 <div class="counselor-photo-wrapper">
-                                    <img src="Media/imagesamirul-fikri.jpg" alt="Encik Amirul Fikri bin Hamdan" class="counselor-photo">
+                                    <img src="Media/imagesamirul-fikri.jpg" alt="Encik Amirul Fikri Hamdan" class="counselor-photo">
                                 </div>
-                                <h4 class="counselor-name">Encik Amirul Fikri bin Hamdan</h4>
+                                <h4 class="counselor-name">Encik Amirul Fikri Hamdan</h4>
                                 <p class="counselor-role">Pegawai Psikologi</p>
                             </div>
                             <a href="https://wa.me/6084876282?src=qr" target="_blank" rel="noopener" class="btn-whatsapp">
@@ -2837,10 +2859,6 @@
         <div class="container">
             <p style="font-weight: 500; color: var(--primary); margin-bottom: 4px;">Unit Psikologi &amp; Kaunseling UiTM Cawangan Sarawak</p>
             <p>&copy; Hak Cipta Terpelihara. Bahagian Hal Ehwal Pelajar UiTM Cawangan Sarawak.</p>
-            <button type="button" class="footer-install-btn" id="footerInstallAppBtn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Install Aplikasi</span>
-            </button>
         </div>
     </footer>
 
@@ -3068,7 +3086,6 @@
             const pwaBottomBanner = document.getElementById('pwaBottomBanner');
             const bannerInstallBtn = document.getElementById('bannerInstallBtn');
             const bannerDismissBtn = document.getElementById('bannerDismissBtn');
-            const footerInstallAppBtn = document.getElementById('footerInstallAppBtn');
             const iosInstallModal = document.getElementById('iosInstallModal');
             const closeIosInstallModalBtn = document.getElementById('closeIosInstallModalBtn');
 
@@ -3162,7 +3179,6 @@
             }
 
             if (bannerInstallBtn) bannerInstallBtn.addEventListener('click', handleInstallAction);
-            if (footerInstallAppBtn) footerInstallAppBtn.addEventListener('click', handleInstallAction);
             if (sidebarInstallBtn) {
                 sidebarInstallBtn.addEventListener('click', () => {
                     closeSidebar();
